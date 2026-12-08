@@ -23,7 +23,7 @@ runs:
         cd "$COMMON"
         curl -LSs "https://raw.githubusercontent.com/pershoot/KernelSU-Next/dev-susfs/kernel/setup.sh" | bash -s dev-susfs
 
-    - name: BISECT-1: revert Samsung/hook series (temporary diagnostic)
+    - name: BISECT-1 revert Samsung hook series (temporary diagnostic)
       if: inputs.susfs == 'true'
       shell: bash
       run: |
