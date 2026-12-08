@@ -9,11 +9,9 @@
 | Устройство | SM-S931B (Galaxy S25, не-Ultra) |
 | Прошивка | **S931BXXS5AYG4** (One UI 7) |
 
-> ⚠️ Сборки делаются строго под прошивку **S931BXXS5AYG4**. Если Samsung выпустит обновление (AYH1 и новее) — не прошивайте старый билд, дождитесь сборки под новую прошивку.
-
 ## Скачать
 
-**[→ Releases](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases)** — самый новый билд всегда сверху.
+**[→ Скачать последнюю сборку с KPM](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases)** — открывает вкладку Releases, самый новый билд всегда сверху списка
 
 ## Установка
 
