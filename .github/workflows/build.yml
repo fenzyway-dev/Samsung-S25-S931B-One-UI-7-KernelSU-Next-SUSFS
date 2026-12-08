@@ -187,22 +187,6 @@ jobs:
       - name: remove protected exports
         uses: ./.github/actions/abi-export
 
-      - name: Export symbols for KernelPatch LKM (kernelpatch.ko)
-        shell: bash
-        run: |
-          cd "$COMMON"
-          rm -rf ./android/abi_gki_protected_exports_* 2>/dev/null || true
-          perl -pi -e 's/"android\/abi_gki_protected_exports_[a-z0-9]+",?\s*$//;' ./BUILD.bazel 2>/dev/null || true
-          add_exp() { f="$1"; s="$2"; if [ -f "$f" ]; then grep -q "EXPORT_SYMBOL($s)" "$f" || echo "EXPORT_SYMBOL($s);" >> "$f"; echo "export $s -> $f"; fi; }
-          add_exp kernel/cred.c commit_creds
-          add_exp kernel/cred.c abort_creds
-          add_exp kernel/fork.c find_get_task_by_vpid
-          add_exp kernel/kallsyms.c kallsyms_lookup_name
-          add_exp arch/arm64/mm/mmu.c __set_fixmap
-          cf=$(grep -rl "copy_to_kernel_nofault" mm/ lib/ 2>/dev/null | grep "\.c$" | head -1); [ -n "$cf" ] && add_exp "$cf" copy_to_kernel_nofault
-          add_exp fs/namei.c filp_open
-          sf=$(grep -rl "security_secctx_to_secid" security/ 2>/dev/null | grep "\.c$" | head -1); [ -n "$sf" ] && add_exp "$sf" security_secctx_to_secid
-          echo "KPM LKM exports: done"
       - name: Set file name
         uses: ./.github/actions/file-name
         with:
