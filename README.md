@@ -3,7 +3,7 @@
 # 🌱 Samsung S931B (Galaxy S25) · One UI 7
 ### Ядра KernelSU Next + SUSFS + **KPM** · новые билды каждый месяц
 
-![Platform](https://img.shields.io/badge/platform-sun%20(SM--S931B)-blue) ![Android](https://img.shields.io/badge/One%20UI%207-android%2015-green) ![Kernel](https://img.shields.io/badge/kernel-6.6.30--4k-orange) ![KPM](https://img.shields.io/badge/KPM-kpimg%20v0xe00-red)
+![Platform](https://img.shields.io/badge/platform-sun%20(SM--S931B)-blue) ![Android](https://img.shields.io/badge/One%20UI%207-android%2015-green) ![Kernel](https://img.shields.io/badge/kernel-6.6.30--4k-orange) ![KPM](https://img.shields.io/badge/KPM-KP2026%20v0xd05-green)
 
 **Форк-проект [WildKernels/Samsung_KernelSU_SUSFS](https://github.com/WildKernels/Samsung_KernelSU_SUSFS), заточенный под SM-S931B (Galaxy S25, не-Ultra) с полноценным KPM.**
 
@@ -26,7 +26,7 @@
 
 ## 📥 Скачать
 
-**[→ Releases — последняя сборка для SM-S931B-Oneui7 с KPM](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases)**
+**[→ Скачать последнюю сборку с KPM](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases)** — открывает вкладку Releases, самый новый билд всегда сверху списка
 
 Каждый релиз: ядро KSU Next (свежий dev-susfs) + SUSFS v2.4.0 + вшитый KPM-движок (verified `patched=true`).
 
@@ -40,9 +40,9 @@
 
 **Ключ по умолчанию: `changeme`** — публичный, одинаковый для всех сборок.
 
-> ⚠️ **Смените ключ для своей безопасности:** `kptools -r -i Image -o Image_my -s ВАШ_КЛЮЧ` (до прошивки).
+> ⚠️ **Смените ключ для своей безопасности:** до прошивки — `kptools -r -i Image -o Image_new` (сброс), затем `kptools -p -i Image_new -k kpimg-linux -s ВАШ_КЛЮЧ -o Image`.
 
-Управление после прошивки: `kpatch -s КЛЮЧ kpm load x.kpm` или WebUI [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases).
+Управление после прошивки: `kpatch kpm load x.kpm` (вводить ключ не нужно) или WebUI [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases).
 
 ## ⚙️ Новые билды
 
@@ -58,7 +58,7 @@
 | Защита | BaseBand Guard (BBG) |
 | Сеть | BBRv3 · NTSync · IPv6_NAT/IP-SET · set-TTL |
 | Прочее | Droidspaces · UnicodeFix · optimizations |
-| **KPM** | **KernelPatch kpimg v0xe00 — модули .kpm в реальном времени** |
+| **KPM** | **KPatch-Next KP2026 (v0xd05) — модули .kpm в реальном времени, прямые вызовы** |
 
 ## ↩️ Откат
 

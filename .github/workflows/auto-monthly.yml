@@ -35,6 +35,6 @@ jobs:
           sleep 30
           gh api repos/${{ github.repository }}/actions/workflows/main.yml/dispatches \
             --input - <<'EOF'
-          {"ref":"main","inputs":{"release_type":"Pre-Release","lto":"default","ksun":"true","susfs":"true","nomount":"true","bbg":"true","unicodefix":"true","droidspace":"true","ntsync":"true","bbrv3":"true","ipv6_nat":"true","optimization":"true","ttl":"true","kpm":"true"}}
+          {"ref":"main","inputs":{"release_type":"Release","lto":"default","ksun":"true","susfs":"true","nomount":"true","bbg":"true","unicodefix":"true","droidspace":"true","ntsync":"true","bbrv3":"true","ipv6_nat":"true","optimization":"true","ttl":"true","kpm":"true"}}
           EOF
           echo "Build dispatched - Pre-Release will appear in Releases automatically"
