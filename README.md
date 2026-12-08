@@ -32,7 +32,7 @@ kpatch kpm list           # список модулей
 
 Управление модулями в WebUI: [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases).
 
-## Авто-билды
+## Обновления
 
 1-го числа каждого месяца: свежие фиксы Wild → сборка для S931B → новый релиз с русским описанием изменений.
 
