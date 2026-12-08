@@ -1,61 +1,58 @@
 name: set file name for ak3zip
 description: set file name for ak3 zip
 inputs:
- ksun:
-  description: 'ksun'
-  required: true
- susfs:
-  description: 'susfs'
-  required: true
- nomount:
-  description: 'nomount'
-  required: true
- bbg:
-  description: 'bbg'
-  required: true
- bbrv3:
-  description: 'bbrv3'
-  required: true
- droidspaces:
-  description: 'droidspaces'
-  required: true
- ntsync:
-  description: 'ntsync'
-  required: true
- ipv6_nat:
-  description: 'ipv6_nat and IP-Set'
-  required: true
- ttl:
-  description: 'ttl'
-  required: true
- unicodefix:
-  description: 'unicode fix'
-  required: true
+  ksun:
+    description: 'ksun'
+    required: true
+  susfs:
+    description: 'susfs'
+    required: true
+  nomount:
+    description: 'nomount'
+    required: true
+  bbg:
+    description: 'bbg'
+    required: true
+  bbrv3:
+    description: 'bbrv3'
+    required: true
+  droidspaces:
+    description: 'droidspaces'
+    required: true
+  ntsync:
+    description: 'ntsync'
+    required: true
+  ipv6_nat:
+    description: 'ipv6_nat and IP-Set'
+    required: true
+  ttl:
+    description: 'ttl'
+    required: true
+  unicodefix:
+    description: 'unicode fix'
+    required: true
 
 runs:
- using: composite
- steps:
-  - name: set file name for ak3zip
-    shell: bash
-    run: |
-     ARTIFACT_BASE="$BRANCH"
-          
-     # This gives dynamic file name depending on which features are enabled
-     FILE_NAME="${ARTIFACT_BASE}"
-case "$ARTIFACT_BASE" in *S931B*) FILE_NAME="${FILE_NAME}-S931BXXS5AYG4" ;; esac
-     [[ "${{ inputs.ksun }}" == "true" ]] && FILE_NAME="${FILE_NAME}-KSUN${KSU_VERSION}"
-     [[ "${{ inputs.susfs }}" == "true" ]] && FILE_NAME="${FILE_NAME}-SUSFS"
-     [[ "${{ inputs.nomount }}" == "true" ]] && FILE_NAME="${FILE_NAME}-NM"
-     [[ "${{ inputs.bbg }}" == "true" ]] && FILE_NAME="${FILE_NAME}-BBG"
-     [[ "${{ inputs.bbrv3 }}" == "true" ]] && FILE_NAME="${FILE_NAME}-BBRV3"
-     [[ "${{ inputs.droidspaces }}" == "true" ]] && FILE_NAME="${FILE_NAME}-DS"
-     [[ "${{ inputs.ntsync }}" == "true" ]] && FILE_NAME="${FILE_NAME}-NTS"
-     [[ "${{ inputs.ipv6_nat }}" == "true" ]] && FILE_NAME="${FILE_NAME}-IPv6_IP-set"
-     [[ "${{ inputs.ttl }}" == "true" ]] && FILE_NAME="${FILE_NAME}-TTL"
-     [[ "${{ inputs.unicodefix }}" == "true" ]] && FILE_NAME="${FILE_NAME}-UF"
-     
-      
-     echo "ARTIFACT_BASE=$ARTIFACT_BASE" >> $GITHUB_ENV
-     echo "FILE_NAME=$FILE_NAME" >> $GITHUB_ENV
-          
-     echo "? Final artifact name: $FILE_NAME"
+  using: composite
+  steps:
+    - name: set file name for ak3zip
+      shell: bash
+      run: |
+        ARTIFACT_BASE="$BRANCH"
+        FILE_NAME="${ARTIFACT_BASE}"
+        case "$ARTIFACT_BASE" in
+          *S931B*) FILE_NAME="${FILE_NAME}-S931BXXS5AYG4" ;;
+        esac
+        if [ "${{ inputs.ksun }}" = "true" ]; then FILE_NAME="${FILE_NAME}-KSUN${KSU_VERSION}"; fi
+        if [ "${{ inputs.susfs }}" = "true" ]; then FILE_NAME="${FILE_NAME}-SUSFS"; fi
+        if [ "${{ inputs.nomount }}" = "true" ]; then FILE_NAME="${FILE_NAME}-NM"; fi
+        if [ "${{ inputs.bbg }}" = "true" ]; then FILE_NAME="${FILE_NAME}-BBG"; fi
+        if [ "${{ inputs.bbrv3 }}" = "true" ]; then FILE_NAME="${FILE_NAME}-BBRV3"; fi
+        if [ "${{ inputs.droidspaces }}" = "true" ]; then FILE_NAME="${FILE_NAME}-DS"; fi
+        if [ "${{ inputs.ntsync }}" = "true" ]; then FILE_NAME="${FILE_NAME}-NTS"; fi
+        if [ "${{ inputs.ipv6_nat }}" = "true" ]; then FILE_NAME="${FILE_NAME}-IPv6_IP-set"; fi
+        if [ "${{ inputs.ttl }}" = "true" ]; then FILE_NAME="${FILE_NAME}-TTL"; fi
+        if [ "${{ inputs.unicodefix }}" = "true" ]; then FILE_NAME="${FILE_NAME}-UF"; fi
+        echo "ARTIFACT_BASE=$ARTIFACT_BASE" >> "$GITHUB_ENV"
+        echo "FILE_NAME=$FILE_NAME" >> "$GITHUB_ENV"
+        echo "Final artifact name: $FILE_NAME"
