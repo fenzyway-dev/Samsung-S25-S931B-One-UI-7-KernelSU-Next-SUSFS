@@ -1,0 +1,40 @@
+name: Monthly auto-sync from WildKernels + auto-build S931B KPM
+
+on:
+  schedule:
+    - cron: "0 4 1 * *"   # 1st day of every month, 04:00 UTC (09:00 Yekaterinburg)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Sync fork with upstream (WildKernels: fresh susfs fixes etc.)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/WildKernels/Samsung_KernelSU_SUSFS.git
+          git fetch upstream main
+          git merge upstream/main --no-edit -X ours
+          git push origin main
+
+      - name: Dispatch kernel build (SM-S931B-Oneui7 + KPM, with auto-release)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 30
+          gh api repos/${{ github.repository }}/actions/workflows/main.yml/dispatches \
+            --input - <<'EOF'
+          {"ref":"main","inputs":{"release_type":"Pre-Release","lto":"default","ksun":"true","susfs":"true","nomount":"true","bbg":"true","unicodefix":"true","droidspace":"true","ntsync":"true","bbrv3":"true","ipv6_nat":"true","optimization":"true","ttl":"true","kpm":"true"}}
+          EOF
+          echo "Build dispatched - Pre-Release will appear in Releases automatically"

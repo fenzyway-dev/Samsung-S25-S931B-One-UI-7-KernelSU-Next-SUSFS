@@ -1,0 +1,30 @@
+name: apply kpm to kernel image
+description: Embed KernelPatch (kpimg) engine into kernel Image via official kptools (verified)
+
+runs:
+  using: composite
+  steps:
+    - name: Embed kpimg into kernel Image (kptools, hard-verified)
+      shell: bash
+      run: |
+        set -euo pipefail
+        git clone --depth 1 https://github.com/SukiSU-Ultra/SukiSU_patch.git
+        KT="$(pwd)/SukiSU_patch/kpm/kptools-linux"
+        KPIMG="$(pwd)/SukiSU_patch/kpm/kpimg"
+        chmod +x "$KT"
+        IMAGE="$ANYKERNEL3/Image"
+        ORIG_SIZE=$(stat -c %s "$IMAGE")
+        echo "Original Image: $ORIG_SIZE bytes"
+        "$KT" -p -i "$IMAGE" -k "$KPIMG" -s "changeme" -o "$IMAGE.kpm"
+        NEW_SIZE=$(stat -c %s "$IMAGE.kpm")
+        echo "Patched Image:  $NEW_SIZE bytes"
+        if [ "$NEW_SIZE" -le "$ORIG_SIZE" ]; then
+          echo "::error::kpimg was NOT embedded (size did not grow)"
+          exit 1
+        fi
+        if ! "$KT" -l -i "$IMAGE.kpm" | grep -q "patched=true"; then
+          echo "::error::verification failed: patched=true not detected"
+          exit 1
+        fi
+        mv "$IMAGE.kpm" "$IMAGE"
+        echo "KPM engine embedded and verified: patched=true, kpimg v0xe00"
