@@ -11,38 +11,53 @@
 
 </div>
 
-## Совместимость
+## 📱 Совместимость
 
-| | |
+| Параметр | Значение |
 |---|---|
-| Устройство | SM-S931B (Galaxy S25, не-Ultra) |
-| Прошивка | **S931BXXS5AYG4** (One UI 7) |
+| Устройство | **SM-S931B** (Galaxy S25, не-Ultra) |
+| Прошивка | **S931BXXS5AYG4** (One UI 7, Android 15) |
+| Код сборки прошивки | **AYG4** |
 
-## Скачать
+## 📥 Скачать
 
 **[→ Скачать последнюю сборку с KPM](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases)** — открывает вкладку Releases, самый новый билд всегда сверху списка
 
-## Установка
+## 📲 Установка
 
-1. Прошейте зип через **Horizon Kernel Flasher** → перезагрузка.
-2. Готово: root и модули работают как прежде, KPM-движок уже встроен в ядро.
+1. Прошейте зип через **Horizon Kernel Flasher** (или любой AK3-флешер) → перезагрузка
+2. Для управления KPM: модуль [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases) → WebUI → загрузка ваших **.kpm** (либо CLI `kpatch kpm load x.kpm`)
+3. Проверка движка: `kpatch hello`
 
-## KPM
+## 🔑 Superkey (пароль KPM)
 
-```sh
-kpatch hello              # проверка движка
-kpatch kpm load x.kpm     # загрузить модуль
-kpatch kpm list           # список модулей
-```
+**Ключ по умолчанию: `changeme`** — публичный, одинаковый для всех сборок.
 
-Ключ по умолчанию: `changeme` — публичный. Смените для своей безопасности: до прошивки выполните `kptools -r -i Image -o Image_new` (сброс), затем `kptools -p -i Image_new -k kpimg -s ВАШ_КЛЮЧ -o Image`.
+> ⚠️ **Смените ключ для своей безопасности:** до прошивки — `kptools -r -i Image -o Image_new` (сброс), затем `kptools -p -i Image_new -k kpimg -s ВАШ_КЛЮЧ -o Image`.
 
-Управление модулями в WebUI: [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases).
+Управление после прошивки: `kpatch kpm load x.kpm` (вводить ключ не нужно) или WebUI [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases).
 
-## Откат
+## ✨ Что в ядрах
 
-Прошейте любой предыдущий AK3-зип тем же флешером. Данные не затрагиваются.
+| | |
+|---|---|
+| Root | KernelSU Next (dev-susfs ветка) |
+| Скрытие | SUSFS v2.4.0 полный набор + NoMount |
+| Защита | BaseBand Guard (BBG) |
+| Сеть | BBRv3 · NTSync · IPv6_NAT/IP-SET · set-TTL |
+| Прочее | Droidspaces · UnicodeFix · optimizations |
+| **KPM** | **движок встроен в ядро — модули .kpm в реальном времени, прямые вызовы** |
 
----
+## ↩️ Откат
+
+Любой предыдущий AK3-зип (в т.ч. официальный Wild) прошивается поверх тем же флешером. Данные не затрагиваются.
+
+## 🙏 Кредиты
+
+[WildKernels](https://github.com/WildKernels) · [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) · [susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) · [SukiSU-Ultra](https://github.com/SukiSU-Ultra) · [APatch/KernelPatch](https://github.com/bmax121/KernelPatch) · [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module)
+
+<div align="center">
 
 *Не является официальным проектом Samsung. Всё на свой риск.*
+
+</div>
