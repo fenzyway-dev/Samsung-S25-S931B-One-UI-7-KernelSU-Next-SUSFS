@@ -1,6 +1,15 @@
-# Samsung S931B (Galaxy S25) · One UI 7
+<div align="center">
 
-Ядра **KernelSU Next + SUSFS + KPM** для Galaxy S25 (не-Ultra). Новые билды — 1-го числа каждого месяца на базе фиксов [WildKernels](https://github.com/WildKernels/Samsung_KernelSU_SUSFS).
+# 🌱 Samsung S931B (Galaxy S25) · One UI 7
+### Ядра KernelSU Next + SUSFS + **KPM** · новые билды каждый месяц
+
+![Platform](https://img.shields.io/badge/platform-sun%20(SM--S931B)-blue) ![Android](https://img.shields.io/badge/One%20UI%207-android%2015-green) ![Kernel](https://img.shields.io/badge/kernel-6.6.30--4k-orange)
+
+**Форк-проект [WildKernels/Samsung_KernelSU_SUSFS](https://github.com/WildKernels/Samsung_KernelSU_SUSFS), заточенный под SM-S931B (Galaxy S25, не-Ultra) с полноценным KPM.**
+
+**1-го числа каждого месяца** выходят новые билды: свежие фиксы Wild (susfs и т.д.) → сборка для S931B One UI 7 → вшивание KPM-движка → новый релиз в [Releases](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases).
+
+</div>
 
 ## Совместимость
 
@@ -29,10 +38,6 @@ kpatch kpm list           # список модулей
 Ключ по умолчанию: `changeme` — публичный. Смените для своей безопасности: до прошивки выполните `kptools -r -i Image -o Image_new` (сброс), затем `kptools -p -i Image_new -k kpimg -s ВАШ_КЛЮЧ -o Image`.
 
 Управление модулями в WebUI: [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases).
-
-## Обновления
-
-1-го числа каждого месяца: свежие фиксы Wild → сборка для S931B → новый релиз.
 
 ## Откат
 
