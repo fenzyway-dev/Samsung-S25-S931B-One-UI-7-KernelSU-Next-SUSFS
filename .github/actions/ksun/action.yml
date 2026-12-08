@@ -28,7 +28,7 @@ runs:
       shell: bash
       run: |
         cd "$COMMON/KernelSU-Next"
-        git revert --no-edit d4acce3d aa51ef66 3fcd4414 3d2588c5 227b1f80 || (git revert --abort; git revert --no-edit d4acce3d aa51ef66 3fcd4414 || git revert --abort)
+        git revert --no-edit d4acce3d || (git revert --abort; echo "revert d4acce3d failed")
 
     - name: enable in defconfig
       shell: bash
