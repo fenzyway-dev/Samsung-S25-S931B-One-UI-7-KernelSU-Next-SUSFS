@@ -168,6 +168,19 @@ jobs:
           path: ./downloaded-artifacts
           pattern: '*-AnyKernel3'
 
+      - name: Динамическое имя релиза (номер KSUN из артефакта)
+        run: |
+         VER=""
+         for d in ./downloaded-artifacts/*/; do
+           if [[ "$d" =~ KSUN([0-9]+) ]]; then VER="${BASH_REMATCH[1]}"; break; fi
+         done
+         if [ -n "$VER" ]; then
+           echo "RELEASE_NAME=S931B One UI 7 - KSUN${VER} + KPM" >> $GITHUB_ENV
+         else
+           echo "RELEASE_NAME=S931B One UI 7 - KSU Next + KPM" >> $GITHUB_ENV
+         fi
+         echo "Release name: $RELEASE_NAME"
+
       - name: get commit hashes
         run: |
          echo "SUSFS_510=$(git ls-remote https://gitlab.com/simonpunk/susfs4ksu.git refs/heads/gki-android12-5.10 | cut -f1)" >> $GITHUB_ENV
