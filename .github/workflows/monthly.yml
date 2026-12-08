@@ -44,10 +44,6 @@ jobs:
             else
               echo "Новых коммитов в WildKernels с прошлого билда нет — пересборка на актуальной базе."
             fi
-            echo ""
-            echo "**Состав:** KernelSU Next (dev-susfs) + SUSFS + KPM-движок в ядре (проверенный, патч верифицируется при сборке)."
-            echo "**Установка:** только через AnyKernel3-флешер (Horizon Kernel Flasher), затем перезагрузка."
-            echo "**Ключ KPM по умолчанию:** changeme (как сменить — см. README)."
             echo "EOF_RU"
           } >> "$GITHUB_ENV"
 
