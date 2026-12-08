@@ -152,12 +152,8 @@ jobs:
       - name: Generate New Tag
         if: inputs.release_type != 'Actions'
         run: |
-            LATEST_TAG=$(gh api repos/${{ github.repository }}/tags --jq '.[0].name' 2>/dev/null || echo "")
-            if [ -z "$LATEST_TAG" ]; then
-              LATEST_TAG="v2.4.0-r0"
-            fi
-            
-            NEW_TAG=$(echo "$LATEST_TAG" | awk -F'-r' '{suffix=$2; if (!suffix) suffix=0; suffix++; printf "%s-r%d", $1, suffix}')
+            COUNT=$(gh api "repos/${{ github.repository }}/tags?per_page=100" --paginate --jq '.[].name' 2>/dev/null | grep -c "^s931b-r" || echo 0)
+            NEW_TAG="s931b-r$((COUNT+1))"
     
             echo "New tag: $NEW_TAG"
             echo "NEW_TAG=${NEW_TAG}" >> $GITHUB_ENV
