@@ -195,102 +195,102 @@ jobs:
         run: |
           cat << 'EOF' > release_body.md
       
-          **IMPORTANT DISCLAIMER**
-          This software is provided for testing and educational purposes only. Use at your own risk.
-          The developers are not responsible for any damage, data loss, or issues that may occur.
-          Please ensure you have proper backups before installation.
+          **ВАЖНО**
+          Программа предназначена для тестирования и образовательных целей. Используйте на свой риск.
+          Разработчики не несут ответственности за возможный ущерб и потерю данных.
+          Перед установкой сделайте резервные копии.
 
-          Features:
+          Состав:
           EOF
 
           if [ "${{ inputs.ksun }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> KernelSU-Next v3.4.2 - https://github.com/KernelSU-Next/KernelSU-Next
-          NOTE: For kernel integration I am using pershoots fork of KernelSU-next. He has claimed that even though everything works fine, the dev has warned that this is not production ready!
+          KernelSU-Next v3.4.2 — https://github.com/KernelSU-Next/KernelSU-Next
+          Примечание: для интеграции в ядро используется форк pershoot — автор предупреждает, что это не production-ready.
           EOF
           fi
 
           if [ "${{ inputs.susfs }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> SUSFS ? v2.4.0 - https://gitlab.com/simonpunk/susfs4ksu
-          -> SUSFS Inline hooks
+          SUSFS v2.4.0 — https://gitlab.com/simonpunk/susfs4ksu
+          SUSFS inline-хуки
           EOF
           fi
 
           if [ "${{ inputs.bbg }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> BBG - https://github.com/vc-teahouse/Baseband-guard
+          BBG — https://github.com/vc-teahouse/Baseband-guard
           EOF
           fi
 
           if [ "${{ inputs.unicodefix }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> unicode fix - Prevent path traversal and other detections using non-printable Unicode codepoints
+          UnicodeFix — защита от детекта через непечатаемые Unicode-символы
           EOF
           fi
 
           if [ "${{ inputs.zeromount }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> Zeromount - https://github.com/Enginex0/zeromount
+          Zeromount — https://github.com/Enginex0/zeromount
           EOF
           fi
 
           if [ "${{ inputs.nomount }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> NoMount - https://github.com/maxsteeel/nomount
+          NoMount — https://github.com/maxsteeel/nomount
           EOF
           fi
 
           if [ "${{ inputs.droidspace }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> droidspaces support - https://github.com/ravindu644/Droidspaces-OSS
+          Droidspaces — https://github.com/ravindu644/Droidspaces-OSS
           EOF
           fi
 
           if [ "${{ inputs.ntsync }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> NTSync - Provide high-performance, low-latency synchronization primitives compatible with the Windows NT kernel API
+          NTSync — быстрые низколатентные примитивы синхронизации (совместимость с NT kernel API)
           EOF
           fi
 
           if [ "${{ inputs.bbrv3 }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> TCP BBRV3 (better TCP congestion and faster internet)
-          -> CAKE and PIE qdisc Support - Better Net Schedulers
+          TCP BBRv3 — лучший контроль перегрузки, быстрее интернет
+          CAKE и PIE qdisc — улучшенные планировщики сети
           EOF
           fi
 
           if [ "${{ inputs.ipv6_nat }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> IP Set & IPv6 NAT Support - Advanced firewall capabilities and IPv6 NAT Support
+          IP Set и IPv6 NAT — расширенный файрвол и NAT для IPv6
           EOF
           fi
 
           if [ "${{ inputs.ttl }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> TTL Target Support - Network packet manipulation
+          TTL — управление временем жизни пакетов
           EOF
           fi
 
           if [ "${{ inputs.optimization }}" = "true" ]; then
           cat <<'EOF' >> release_body.md
-          -> Kernel Optimization - Memory, I/O, CPU scheduler, network and other general tunings
-          -> Patches for optimizations can be found here - https://github.com/WildKernels/kernel_patches/tree/main/common
+          Оптимизации ядра: память, I/O, планировщик CPU, сеть и др.
+          Патчи оптимизаций: https://github.com/WildKernels/kernel_patches/tree/main/common
           EOF
           fi
 
-          echo "-> Built using LTO: ${{ inputs.lto }}" >> release_body.md
+          echo "LTO: ${{ inputs.lto }}" >> release_body.md
 
           cat <<'EOF' >> release_body.md
           
           Notes:
-          - Currently kpm ONLY works for S24U and S25U.
+          KPM работает на S25 (включая не-Ultra) — проверено на устройстве.
           
-          Module: 
+          Модули:
           -> https://github.com/sidex15/ksu_module_susfs
           -> https://github.com/rrr333nnn333/BRENE
 
-          Commit Hashes:
+          Хэши коммитов:
           EOF
           if ${{ inputs.ksun }} == 'true' ]]; then
           cat <<'EOF' >> release_body.md
