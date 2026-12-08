@@ -21,14 +21,8 @@ runs:
       shell: bash
       run: |
         cd "$COMMON"
-        curl -LSs "https://raw.githubusercontent.com/pershoot/KernelSU-Next/dev-susfs/kernel/setup.sh" | bash -s dev-susfs
+        curl -LSs "https://raw.githubusercontent.com/pershoot/KernelSU-Next/dev-susfs/kernel/setup.sh" | bash -s b810f4c6
 
-    - name: BISECT-1 revert Samsung hook series (temporary diagnostic)
-      if: inputs.susfs == 'true'
-      shell: bash
-      run: |
-        cd "$COMMON/KernelSU-Next"
-        git revert --no-edit d4acce3d || (git revert --abort; echo "revert d4acce3d failed")
 
     - name: enable in defconfig
       shell: bash
