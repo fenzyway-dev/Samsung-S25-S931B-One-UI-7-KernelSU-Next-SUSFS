@@ -21,7 +21,7 @@ runs:
       shell: bash
       run: |
         cd "$COMMON"
-        # Pinned to proven commit (b810f4c6 = 33646, flashed and verified on device with in-kernel KPM engine). To unpin: replace with "dev-susfs".`n        curl -LSs "https://raw.githubusercontent.com/pershoot/KernelSU-Next/dev-susfs/kernel/setup.sh" | bash -s b810f4c6
+        curl -LSs "https://raw.githubusercontent.com/pershoot/KernelSU-Next/dev-susfs/kernel/setup.sh" | bash -s dev-susfs
 
     - name: enable in defconfig
       shell: bash
@@ -44,9 +44,9 @@ runs:
         git fetch origin dev 2>/dev/null || true
         
         # Extract and export KSU version info from dev branch
-        KSU_GIT_VERSION=$(git rev-list --count HEAD 2>/dev/null)
-        KSU_GIT_TAG=$(git describe --tags --abbrev=0 HEAD 2>/dev/null || echo "")
-        KSU_COMMIT=$(git rev-parse --short HEAD 2>/dev/null)
+        KSU_GIT_VERSION=$(git rev-list --count refs/remotes/origin/dev 2>/dev/null)
+        KSU_GIT_TAG=$(git describe --tags --abbrev=0 refs/remotes/origin/dev 2>/dev/null || echo "")
+        KSU_COMMIT=$(git rev-parse --short refs/remotes/origin/dev 2>/dev/null)
         KSU_VERSION=$((30000 + KSU_GIT_VERSION))
 
         cd kernel
