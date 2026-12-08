@@ -34,15 +34,16 @@ jobs:
         run: |
           {
             echo "CHANGELOG_RU<<EOF_RU"
-            echo "Сборка от $(date -u +'%d.%m.%Y') — синхронизация с WildKernels и сборка для SM-S931B (One UI 7, S931BXXS5AYG4)."
+            echo "Сборка от $(date -u +'%d.%m.%Y') — SM-S931B (One UI 7, S931BXXS5AYG4)"
             N=$(git rev-list --count "${UPSTREAM_OLD}..${UPSTREAM_NEW}" 2>/dev/null || echo 0)
             if [ "$N" -gt 0 ] 2>/dev/null; then
-              echo "Обновлений из WildKernels: ${N}."
               echo ""
-              echo "**Что изменилось (последние коммиты):**"
+              echo "**Обновления от WildKernels (${N} коммитов):**"
+              echo ""
               git log --oneline --no-decorate "${UPSTREAM_OLD}..${UPSTREAM_NEW}" | head -15 | sed 's/^/- /'
             else
-              echo "Новых коммитов в WildKernels с прошлого билда нет — пересборка на актуальной базе."
+              echo ""
+              echo "Изменений от WildKernels нет — пересборка на актуальной базе."
             fi
             echo "EOF_RU"
           } >> "$GITHUB_ENV"
