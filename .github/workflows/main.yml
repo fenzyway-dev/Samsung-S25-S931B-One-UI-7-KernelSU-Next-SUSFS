@@ -379,6 +379,14 @@ jobs:
       - name: Upload Release Assets
         run: |
           shopt -s nullglob
+          # v8 распаковывает одиночный артефакт ПЛОСКО — восстанавливаем структуру
+          if [ ! -d ./downloaded-artifacts/*-AnyKernel3 ] 2>/dev/null && [ -f ./downloaded-artifacts/anykernel.sh ]; then
+            ART_NAME=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '[.artifacts[] | select(.name | endswith("AnyKernel3"))][0].name // empty')
+            if [ -n "$ART_NAME" ]; then
+              mkdir -p "./downloaded-artifacts/${ART_NAME}"
+              find ./downloaded-artifacts -maxdepth 1 -mindepth 1 ! -name "${ART_NAME}" -exec mv {} "./downloaded-artifacts/${ART_NAME}/" \;
+            fi
+          fi
           anykernel_dirs=(./downloaded-artifacts/*/)
           if [ ${#anykernel_dirs[@]} -eq 0 ]; then
             echo "No artifact directories found under ./downloaded-artifacts; skipping upload."
