@@ -27,10 +27,24 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/WildKernels/Samsung_KernelSU_SUSFS.git || true
           git fetch upstream main
-          echo "UPSTREAM_OLD=$(git rev-parse upstream/main)" >> "$GITHUB_ENV"
-          git merge upstream/main --no-edit -X ours
-          git push origin main
-          echo "UPSTREAM_NEW=$(git rev-parse upstream/main)" >> "$GITHUB_ENV"
+          OLD=$(git rev-parse upstream/main)
+          PREV=$(cat wild_tree_rev.txt 2>/dev/null || echo "$OLD")
+          # забираем их дерево целиком, оставляя наш рецепт сборки
+          git rm -rq .
+          git checkout upstream/main -- .
+          rm -rf .github
+          git checkout HEAD -- .github
+          echo "$OLD" > wild_tree_rev.txt
+          git add -A
+          if git diff --cached --quiet HEAD; then
+            echo "У WildKernels изменений нет — работаем на актуальной базе"
+          else
+            git commit -m "синхронизация: дерево WildKernels ${OLD}"
+            git push origin main
+            echo "Синхронизировано: ${OLD}"
+          fi
+          echo "UPSTREAM_OLD=$PREV" >> "$GITHUB_ENV"
+          echo "UPSTREAM_NEW=$OLD" >> "$GITHUB_ENV"
 
       - name: Собрать русскую сводку изменений (для релиза)
         id: changelog
