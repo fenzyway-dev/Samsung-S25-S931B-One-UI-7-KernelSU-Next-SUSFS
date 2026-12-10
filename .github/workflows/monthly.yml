@@ -10,8 +10,10 @@ permissions:
   actions: write
 
 jobs:
-  sync-and-release:
+  sync:
     runs-on: ubuntu-latest
+    outputs:
+      changelog_ru: ${{ steps.changelog.outputs.changelog_ru }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,9 +33,10 @@ jobs:
           echo "UPSTREAM_NEW=$(git rev-parse upstream/main)" >> "$GITHUB_ENV"
 
       - name: Собрать русскую сводку изменений (для релиза)
+        id: changelog
         run: |
           {
-            echo "CHANGELOG_RU<<EOF_RU"
+            echo "changelog_ru<<EOF_RU"
             echo "Сборка от $(date -u +'%d.%m.%Y') — SM-S931B (One UI 7, S931BXXS5AYG4)"
             N=$(git rev-list --count "${UPSTREAM_OLD}..${UPSTREAM_NEW}" 2>/dev/null || echo 0)
             if [ "$N" -gt 0 ] 2>/dev/null; then
@@ -46,38 +49,36 @@ jobs:
               echo "Изменений от WildKernels нет — пересборка на актуальной базе."
             fi
             echo "EOF_RU"
-          } >> "$GITHUB_ENV"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Запуск сборки ядра (S931B + KPM, с публикацией релиза)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          sleep 30
-          gh api repos/${{ github.repository }}/actions/workflows/main.yml/dispatches \
-            --input - <<'EOF'
-          {"ref":"main","inputs":{"release_type":"Release","lto":"default","ksun":"true","susfs":"true","nomount":"true","bbg":"true","unicodefix":"true","droidspace":"true","ntsync":"true","bbrv3":"true","ipv6_nat":"true","optimization":"true","ttl":"true","kpm":"true"}}
-          EOF
-          echo "Build dispatched"
+  build:
+    needs: sync
+    uses: ./.github/workflows/main.yml
+    with:
+      release_type: "Release"
+      lto: "default"
+      ksun: true
+      susfs: true
+      nomount: true
+      bbg: true
+      unicodefix: true
+      droidspace: true
+      ntsync: true
+      bbrv3: true
+      ipv6_nat: true
+      optimization: true
+      ttl: true
+      kpm: true
 
-      - name: Ждём завершения сборки ядра (до 3 часов)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          sleep 120
-          for i in $(seq 1 90); do
-            RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/main.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
-            ST=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN" --jq '.status + "/" + (.conclusion // "")')
-            echo "[$i] run ${RUN}: ${ST}"
-            case "$ST" in completed/*) break;; esac
-            sleep 120
-          done
-          CONC=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN" --jq '.conclusion // "unknown"')
-          echo "BUILD_CONCLUSION=$CONC" >> "$GITHUB_ENV"
-
+  summary:
+    needs: [sync, build]
+    runs-on: ubuntu-latest
+    if: success()
+    steps:
       - name: Дописать русскую сводку в свежий релиз
-        if: success() && env.BUILD_CONCLUSION == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHANGELOG_RU: ${{ needs.sync.outputs.changelog_ru }}
         run: |
           REL=$(gh api "repos/${{ github.repository }}/releases?per_page=1" --jq '.[0].id')
           OLD_BODY=$(gh api "repos/${{ github.repository }}/releases/$REL" --jq '.body')
