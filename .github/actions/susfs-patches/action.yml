@@ -18,8 +18,6 @@ runs:
       git config --global user.email "41898282+github-actions[bot]@://github.com"
       
       cd susfs4ksu
-      git fetch https://gitlab.com/pershoot/susfs4ksu.git gki-android14-6.1-dev || true
-      git log ..FETCH_HEAD --oneline -n 2 | awk '{print $1}' | tac | xargs git cherry-pick || (git cherry-pick --abort 2>/dev/null; echo "pershoot cherry-picks skipped (conflicts)")
       
       #cd susfs4ksu
       #if [[ "$ANDROID_VER-$KERNEL_VER" == "android12-5.10" ]]; then
