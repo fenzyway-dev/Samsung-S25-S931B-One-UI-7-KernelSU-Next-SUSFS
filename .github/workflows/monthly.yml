@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Синхронизация с WildKernels (свежие фиксы)
+      - name: Синхронизация с WildKernels (только их патчи ядра)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -29,17 +29,15 @@ jobs:
           git fetch upstream main
           OLD=$(git rev-parse upstream/main)
           PREV=$(cat wild_tree_rev.txt 2>/dev/null || echo "$OLD")
-          # забираем их дерево целиком, оставляя наш рецепт сборки
-          git rm -rq .
-          git checkout upstream/main -- .
-          rm -rf .github
-          git checkout HEAD -- .github
+          # обновляем ТОЛЬКО их kernel_patches — своё (README, .github, маркеры) не трогаем
+          rm -rf kernel_patches
+          git checkout upstream/main -- kernel_patches
           echo "$OLD" > wild_tree_rev.txt
           git add -A
           if git diff --cached --quiet HEAD; then
             echo "У WildKernels изменений нет — работаем на актуальной базе"
           else
-            git commit -m "синхронизация: дерево WildKernels ${OLD}"
+            git commit -m "синхронизация: патчи WildKernels ${OLD}"
             git push origin main
             echo "Синхронизировано: ${OLD}"
           fi
