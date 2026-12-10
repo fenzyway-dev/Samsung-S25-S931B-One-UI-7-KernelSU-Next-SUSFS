@@ -99,6 +99,53 @@ on:
        default: false
        type: boolean
 
+  workflow_call:
+    inputs:
+      release_type:
+        description: "Release type"
+        type: string
+        default: "Release"
+      lto:
+        description: "LTO"
+        type: string
+        default: "default"
+      ksun:
+        type: boolean
+        default: true
+      susfs:
+        type: boolean
+        default: true
+      nomount:
+        type: boolean
+        default: true
+      bbg:
+        type: boolean
+        default: true
+      unicodefix:
+        type: boolean
+        default: true
+      droidspace:
+        type: boolean
+        default: true
+      ntsync:
+        type: boolean
+        default: true
+      bbrv3:
+        type: boolean
+        default: true
+      ipv6_nat:
+        type: boolean
+        default: true
+      optimization:
+        type: boolean
+        default: true
+      ttl:
+        type: boolean
+        default: true
+      kpm:
+        type: boolean
+        default: true
+
 jobs:
 
   build-samsung:
