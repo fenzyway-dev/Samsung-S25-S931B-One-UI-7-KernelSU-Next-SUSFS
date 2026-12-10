@@ -1,103 +1,75 @@
 <div align="center">
 
-# 🔥 Wild Kernels for Samsung
+# 🌱 Samsung S931B (Galaxy S25) · One UI 7
+### Ядра KernelSU Next + SUSFS + **KPM** · новые билды каждый месяц
 
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-[![Third-Party Notices](https://img.shields.io/badge/notices-THIRD__PARTY_NOTICES-lightgrey.svg)](https://github.com/WildKernels/GKI_KernelSU_SUSFS/blob/main/THIRD_PARTY_NOTICES.md)
-[![KernelSU](https://img.shields.io/badge/KernelSU-Supported-green)](https://kernelsu.org/)
-[![SUSFS](https://img.shields.io/badge/SUSFS-Integrated-orange)](https://gitlab.com/simonpunk/susfs4ksu)
+![Platform](https://img.shields.io/badge/platform-sun%20(SM--S931B)-blue) ![Android](https://img.shields.io/badge/One%20UI%207-android%2015-green) ![Kernel](https://img.shields.io/badge/kernel-6.6.30--4k-orange) ![KPM](https://img.shields.io/badge/KPM-KP2026%20v0xd05-green)
+
+**Форк-проект [WildKernels/Samsung_KernelSU_SUSFS](https://github.com/WildKernels/Samsung_KernelSU_SUSFS), заточенный под SM-S931B (Galaxy S25, не-Ultra) с полноценным KPM.**
+
+**1-го числа каждого месяца** выходят новые билды: свежие фиксы Wild (susfs и т.д.) → сборка для S931B One UI 7 → вшивание KPM-движка → новый релиз в [Releases](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases).
 
 </div>
 
-> [!CAUTION]
-> Wild Kernels is not responsible for bricked devices or damage. By flashing, you assume all risk. Back up your data and understand the risks before flashing.
+
+## 📱 Совместимость — только для этой прошивки
+
+| Параметр | Значение |
+|---|---|
+| Устройство | **SM-S931B** (Galaxy S25, не-Ultra) |
+| Прошивка | **S931BXXS5AYG4** (One UI 7, Android 15) |
+| Код сборки прошивки | **AYG4** |
+
+> ⚠️ Все сборки в этом репозитории делаются **под прошивку S931BXXS5AYG4**. Если Samsung выпустит обновление прошивки (AYH1 и новее) — **не прошивайте** старый билд поверх неё: дождитесь сборки под новую версию прошивки.
 
 ---
 
-## About
+## 📥 Скачать
 
-Samsung kernels built on Samsung's open sources from [opensource.samsung.com/main](https://opensource.samsung.com/main), mirrored at [WildKernels/Samsung_Kernels](https://github.com/WildKernels/Samsung_Kernels), with KernelSU and SUSFS for root hiding and detection evasion — per-model branches (OneUI) built from Samsung manifests. Now with multiple root-implementation flavors.
+**[→ Скачать последнюю сборку с KPM](https://github.com/fenzyway-dev/Samsung-S25-S931B-One-UI-7-KernelSU-Next-SUSFS/releases)** — открывает вкладку Releases, самый новый билд всегда сверху списка
 
----
+Каждый релиз: ядро KSU Next (свежий dev-susfs) + SUSFS v2.4.0 + вшитый KPM-движок (verified `patched=true`).
 
-## Features
+## 📲 Установка
 
-- **KernelSU / KernelSU-Next / ReSukiSU** — root implementations
-- **susfs4ksu** — root hiding (incl. Ptrace Leak Fix, Unicode Fix)
-- **NoMount / Mountify** — mount metamodules
-- **Baseband Guard** — partition protection
-- **Networking** — BBR, IPSet
-- **TMPFS** — xattr / POSIX ACLs
-- **Performance** — incl. NTSync
-- **DroidSpaces** — container runtime
+1. Прошейте зип через **Horizon Kernel Flasher** (или любой AK3-флешер) → перезагрузка
+2. Для управления KPM: модуль [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases) → WebUI → загрузка ваших **.kpm** (либо CLI `kpatch kpm load x.kpm`)
+3. Проверка движка: `kpatch hello`
 
-> [!TIP]
-> Full documentation: [docs/features.md](https://github.com/WildKernels/GKI_KernelSU_SUSFS/blob/main/docs/features.md)
+## 🔑 Superkey (пароль KPM)
 
----
+**Ключ по умолчанию: `changeme`** — публичный, одинаковый для всех сборок.
 
-## Installation
+> ⚠️ **Смените ключ для своей безопасности:** до прошивки — `kptools -r -i Image -o Image_new` (сброс), затем `kptools -p -i Image_new -k kpimg-linux -s ВАШ_КЛЮЧ -o Image`.
 
-See **[Installation Guide](https://github.com/WildKernels/GKI_KernelSU_SUSFS/blob/main/docs/installation.md)**.
+Управление после прошивки: `kpatch kpm load x.kpm` (вводить ключ не нужно) или WebUI [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module/releases).
 
----
+## ⚙️ Новые билды
 
-## Supported Devices
+- 1-го числа каждого месяца: свежие фиксы Wild → сборка S931B + KPM → новый релиз (кнопка ручного запуска тоже есть в Actions)
+- KPM-шаг сборки: официальный `kptools` (SukiSU KernelPatch tools) + жёсткая верификация `patched=true` (битые сборки не публикуются)
 
-Samsung branches are per model + OneUI version (e.g. `SM-S938B-Oneui8.5`, `SM-S928B-Oneui7`). See the matrix in [`.github/workflows/kernel-samsung.yml`](.github/workflows/kernel-samsung.yml) for the full list.
+## ✨ Что в ядрах
 
----
+| | |
+|---|---|
+| Root | KernelSU Next (dev-susfs ветка) |
+| Скрытие | SUSFS v2.4.0 полный набор + NoMount |
+| Защита | BaseBand Guard (BBG) |
+| Сеть | BBRv3 · NTSync · IPv6_NAT/IP-SET · set-TTL |
+| Прочее | Droidspaces · UnicodeFix · optimizations |
+| **KPM** | **KPatch-Next KP2026 (v0xd05) — модули .kpm в реальном времени, прямые вызовы** |
 
-## Our Projects
+## ↩️ Откат
 
-| Device | Repository | Description |
-|--------|------------|-------------|
-| **Multi** | [GKI_KernelSU_SUSFS](https://github.com/WildKernels/GKI_KernelSU_SUSFS) | Google GKI sources — built to be generic and work across many devices |
-| **Pixel** | [Sultan_KernelSU_SUSFS](https://github.com/WildKernels/Sultan_KernelSU_SUSFS) | Custom kernels for specific Pixel devices — built from Sultan sources |
-| **Samsung** | [Samsung_KernelSU_SUSFS](https://github.com/WildKernels/Samsung_KernelSU_SUSFS) | Built from Samsung sources and manifest |
-| **OnePlus** | [OnePlus_KernelSU_SUSFS](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS) | Built from OnePlus sources and manifest |
+Любой предыдущий AK3-зип (в т.ч. официальный Wild) прошивается поверх тем же флешером. Данные не затрагиваются.
 
----
+## 🙏 Кредиты
 
-## Special Thanks
-
-**These amazing people and projects make this possible:**
-- **KernelSU** — [tiann](https://github.com/tiann/KernelSU)
-- **KernelSU-Next** — [rifsxd](https://github.com/KernelSU-Next/KernelSU-Next)
-- **KernelSU-Next SUSFS Fork** — [pershoot](https://github.com/pershoot/KernelSU-Next)
-- **SUSFS** — [simonpunk](https://gitlab.com/simonpunk/susfs4ksu)
-- **NoMount** — [maxsteeel](https://github.com/maxsteeel/nomount)
-- **DroidSpaces-OSS** — [ravindu644](https://github.com/ravindu644/Droidspaces-OSS)
-- **Baseband-guard (BBG)** — [vc-teahouse](https://github.com/vc-teahouse/Baseband-guard)
-- **Kernel Patches** — [WildKernels/kernel_patches](https://github.com/WildKernels/kernel_patches)
-- **AnyKernel3** — [osm0sis](https://github.com/osm0sis/AnyKernel3)
-
-**Contributors to this repository:**
-[![Contributors](https://contrib.rocks/image?repo=WildKernels/Samsung_KernelSU_SUSFS)](https://github.com/WildKernels/Samsung_KernelSU_SUSFS/graphs/contributors)
-Have an idea or improvement in mind? Contributions are always welcome — feel free to open a pull request or share your thoughts!
-
----
-
-## Community
+[WildKernels](https://github.com/WildKernels) · [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) · [susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) · [SukiSU-Ultra](https://github.com/SukiSU-Ultra) · [APatch/KernelPatch](https://github.com/bmax121/KernelPatch) · [KPatch-Next](https://github.com/KernelSU-Next/KPatch-Next-Module)
 
 <div align="center">
 
-[![Telegram Group](https://img.shields.io/badge/Telegram-%40WildKernelsTG-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/WildKernelsTG)
-[![Telegram DM](https://img.shields.io/badge/Telegram-%40Jimsterino98-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Jimsterino98)
+*Не является официальным проектом Samsung. Всё на свой риск.*
 
 </div>
-
-Need help? Open an issue in this repository or reach out on Telegram. Please ask in the [WildKernelsTG group](https://t.me/WildKernelsTG) first for general issues.
-
----
-
-## Donations
-
-> [!IMPORTANT]
-> **Kind note:** A donation is truly just a gift — not a payment for support, features, or priority. It doesn't unlock anything extra on our side and doesn't change how we help you; everyone gets the same community support whether you donate or not. Think of it as a kind “thank you” to help keep development going — not a transaction. If you do choose to give, we're genuinely grateful, but please never feel obligated.
-
-- PayPal: [paypal.me/NgadhnjimHoxha](paypal.me/NgadhnjimHoxha)
-- Wise: [wise.com/pay/me/ngadhnjimh](wise.com/pay/me/ngadhnjimh)
-- Ko-fi: [https://ko-fi.com/jimsterino98](https://ko-fi.com/jimsterino98)
-- Buy me a coffee: [buymeacoffee.com/jimsterino98](buymeacoffee.com/jimsterino98)
-- Crypto: DM on Telegram for crypto donations!
