@@ -53,7 +53,6 @@ jobs:
           optimization: true
           ttl: true
           kpm: true
-        secrets: inherit
 
       - name: Запоминание релиза
         if: steps.check.outputs.new == 'true'
