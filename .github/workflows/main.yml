@@ -214,6 +214,11 @@ jobs:
       - name: Динамическое имя релиза (номер KSUN из артефакта)
         run: |
          VER=""
+         VER=""
+         if [ -f ./downloaded-artifacts/anykernel.sh ]; then
+           AN=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq "[.artifacts[] | select(.name | endswith('AnyKernel3'))][0].name // empty")
+           if [[ "$AN" =~ KSUN([0-9]+) ]]; then VER="${BASH_REMATCH[1]}"; fi
+         fi
          for d in ./downloaded-artifacts/*/; do
            if [[ "$d" =~ KSUN([0-9]+) ]]; then VER="${BASH_REMATCH[1]}"; break; fi
          done
