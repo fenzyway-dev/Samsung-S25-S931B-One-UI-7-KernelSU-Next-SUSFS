@@ -1,0 +1,67 @@
+name: Слежение за релизами WildKernels
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Проверка нового релиза WildKernels
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LAST=$(cat wild_release_marker.txt 2>/dev/null || echo 0)
+          INFO=$(gh api repos/WildKernels/Samsung_KernelSU_SUSFS/releases/latest)
+          ID=$(echo "$INFO" | jq -r .id)
+          TAG=$(echo "$INFO" | jq -r .tag_name)
+          echo "у Wild: $TAG (id $ID); маркер у нас: $LAST"
+          if [ "$ID" != "$LAST" ]; then
+            echo "new=true" >> "$GITHUB_OUTPUT"
+            echo "TAG=$TAG" >> "$GITHUB_OUTPUT"
+            echo "ID=$ID" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Сборка ядра с КРМ на новом релизе WildKernels
+        if: steps.check.outputs.new == 'true'
+        uses: ./.github/workflows/main.yml
+        with:
+          release_type: "Release"
+          lto: "default"
+          ksun: true
+          susfs: true
+          nomount: true
+          bbg: true
+          unicodefix: true
+          droidspace: true
+          ntsync: true
+          bbrv3: true
+          ipv6_nat: true
+          optimization: true
+          ttl: true
+          kpm: true
+        secrets: inherit
+
+      - name: Запоминание релиза
+        if: steps.check.outputs.new == 'true'
+        run: |
+          echo "${{ steps.check.outputs.ID }}" > wild_release_marker.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wild_release_marker.txt
+          git commit -m "Маркер: релиз WildKernels ${{ steps.check.outputs.TAG }}"
+          git push
+          echo "Маркер обновлён: ${{ steps.check.outputs.TAG }}"
