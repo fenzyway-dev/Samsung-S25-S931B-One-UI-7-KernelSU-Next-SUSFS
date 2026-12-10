@@ -218,6 +218,7 @@ jobs:
            if [[ "$d" =~ KSUN([0-9]+) ]]; then VER="${BASH_REMATCH[1]}"; break; fi
          done
          if [ -n "$VER" ]; then
+           echo "VER=${VER}" >> $GITHUB_ENV
            echo "RELEASE_NAME=S931B One UI 7 - KSUN${VER} + KPM" >> $GITHUB_ENV
          else
            echo "RELEASE_NAME=S931B One UI 7 - KSU Next + KPM" >> $GITHUB_ENV
@@ -234,139 +235,21 @@ jobs:
          echo "BBG_HASH=$(git ls-remote https://github.com/vc-teahouse/Baseband-guard.git refs/heads/main | cut -f1)" >> $GITHUB_ENV
          echo "NM_HASH=$(git ls-remote https://github.com/maxsteeel/nomount.git refs/heads/master | cut -f1)" >> $GITHUB_ENV
 
-      - name: Set release body
+      - name: Собрать русское тело релиза
         run: |
-          cat << 'EOF' > release_body.md
-      
-          **ВАЖНО**
-          Программа предназначена для тестирования и образовательных целей. Используйте на свой риск.
-          Разработчики не несут ответственности за возможный ущерб и потерю данных.
-          Перед установкой сделайте резервные копии.
+          DATE=$(date -u +'%d.%m.%Y')
+          cat > release_body.md <<EOF
+          Сборка от $DATE — SM-S931B (One UI 7, S931BXXS5AYG4)
 
-          Состав:
-          EOF
+          Ядро KernelSU Next **${VER}** + SUSFS + встроенный KPM-движок (проверка patched=true пройдена при сборке).
 
-          if [ "${{ inputs.ksun }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          KernelSU-Next v3.4.2 — https://github.com/KernelSU-Next/KernelSU-Next
-          Примечание: для интеграции в ядро используется форк pershoot — автор предупреждает, что это не production-ready.
+          - **Состав:** свежие фиксы ядра Wild + KernelSU Next ${VER} + свежая SUSFS + КРМ-движок в ядре
+          - **Установка:** только через AnyKernel3-флешер (Horizon Kernel Flasher), затем перезагрузка. Odin зипы не принимает.
+          - **Ключ по умолчанию:** changeme (как сменить — см. README)
+          - **Проверка движка:** kpatch hello
+          - **Загрузка модуля:** kpatch kpm load путь/модуль.kpm (вводить ключ не нужно)
+          - **Менеджер:** официальный KernelSU-Next (uapi 6)
           EOF
-          fi
-
-          if [ "${{ inputs.susfs }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          SUSFS v2.4.0 — https://gitlab.com/simonpunk/susfs4ksu
-          SUSFS inline-хуки
-          EOF
-          fi
-
-          if [ "${{ inputs.bbg }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          BBG — https://github.com/vc-teahouse/Baseband-guard
-          EOF
-          fi
-
-          if [ "${{ inputs.unicodefix }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          UnicodeFix — защита от детекта через непечатаемые Unicode-символы
-          EOF
-          fi
-
-          if [ "${{ inputs.zeromount }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          Zeromount — https://github.com/Enginex0/zeromount
-          EOF
-          fi
-
-          if [ "${{ inputs.nomount }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          NoMount — https://github.com/maxsteeel/nomount
-          EOF
-          fi
-
-          if [ "${{ inputs.droidspace }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          Droidspaces — https://github.com/ravindu644/Droidspaces-OSS
-          EOF
-          fi
-
-          if [ "${{ inputs.ntsync }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          NTSync — быстрые низколатентные примитивы синхронизации (совместимость с NT kernel API)
-          EOF
-          fi
-
-          if [ "${{ inputs.bbrv3 }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          TCP BBRv3 — лучший контроль перегрузки, быстрее интернет
-          CAKE и PIE qdisc — улучшенные планировщики сети
-          EOF
-          fi
-
-          if [ "${{ inputs.ipv6_nat }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          IP Set и IPv6 NAT — расширенный файрвол и NAT для IPv6
-          EOF
-          fi
-
-          if [ "${{ inputs.ttl }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          TTL — управление временем жизни пакетов
-          EOF
-          fi
-
-          if [ "${{ inputs.optimization }}" = "true" ]; then
-          cat <<'EOF' >> release_body.md
-          Оптимизации ядра: память, I/O, планировщик CPU, сеть и др.
-          Патчи оптимизаций: https://github.com/WildKernels/kernel_patches/tree/main/common
-          EOF
-          fi
-
-          echo "LTO: ${{ inputs.lto }}" >> release_body.md
-
-          cat <<'EOF' >> release_body.md
-          
-          Notes:
-          KPM работает на S25 (включая не-Ultra) — проверено на устройстве.
-          
-          Модули:
-          -> https://github.com/sidex15/ksu_module_susfs
-          -> https://github.com/rrr333nnn333/BRENE
-
-          Хэши коммитов:
-          EOF
-          if ${{ inputs.ksun }} == 'true' ]]; then
-          cat <<'EOF' >> release_body.md
-          
-          KSUN: ${{ env.KSUN_HASH }}
-          
-          EOF
-          fi
-          if ${{ inputs.susfs }} == 'true' ]]; then
-          cat <<'EOF' >> release_body.md
-          SUSFS: 
-          android12-5.10: ${{ env.SUSFS_510 }}
-          android13-5.15: ${{ env.SUSFS_515 }}
-          android14-6.1: ${{ env.SUSFS_61 }}
-          android15-6.6: ${{ env.SUSFS_66 }}
-          
-          EOF
-          fi
-          
-          if ${{ inputs.bbg }} == 'true' ]]; then
-          cat <<'EOF' >> release_body.md
-          BBG: ${{ env.BBG_HASH }}
-          
-          EOF
-          fi
-          
-          if ${{ inputs.nomount }} == 'true' ]]; then
-          cat <<'EOF' >> release_body.md
-          NoMount: ${{ env.NM_HASH }}
-          
-          EOF
-          fi
-
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
